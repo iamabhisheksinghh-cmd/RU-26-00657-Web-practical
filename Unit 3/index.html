@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Student Profile | Abhishek Kumar</title>
+  <style>
+    :root {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #17233c;
+      background: #f4f7fc;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --ink: #17233c;
+      --muted: #64728b;
+      --blue: #4268d5;
+      --teal: #24a9a4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 48px 20px;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(114, 147, 235, 0.18), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(66, 197, 181, 0.15), transparent 32%),
+        linear-gradient(140deg, #f8faff 0%, #eff4fc 54%, #f0faf8 100%);
+    }
+
+    .page {
+      width: min(100%, 980px);
+    }
+
+    .page-heading {
+      margin: 0 0 22px 8px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .student-card {
+      display: grid;
+      grid-template-columns: minmax(240px, 0.82fr) minmax(0, 1.18fr);
+      overflow: hidden;
+      border: 1px solid rgba(47, 70, 116, 0.1);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 28px 80px rgba(48, 69, 112, 0.14);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+      animation: card-arrive 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    }
+
+    .student-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 36px 92px rgba(48, 69, 112, 0.2);
+    }
+
+    .portrait-panel {
+      position: relative;
+      min-height: 500px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #dce8ff, #d7f0ec);
+    }
+
+    .portrait-panel::after {
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(20, 37, 76, 0.48));
+      content: "";
+      pointer-events: none;
+    }
+
+    .portrait {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+
+    .portrait-label {
+      position: absolute;
+      z-index: 1;
+      right: 22px;
+      bottom: 22px;
+      left: 22px;
+      color: #fff;
+    }
+
+    .portrait-label span {
+      display: block;
+      margin-bottom: 5px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .portrait-label strong {
+      font-size: 1.05rem;
+    }
+
+    .profile-content {
+      align-self: center;
+      padding: clamp(32px, 6vw, 58px);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid #d5eee9;
+      border-radius: 999px;
+      background: #f0faf7;
+      color: #287c72;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #36b891;
+      box-shadow: 0 0 0 3px rgba(54, 184, 145, 0.12);
+    }
+
+    h1 {
+      margin: 21px 0 10px;
+      color: var(--ink);
+      font-size: clamp(2.2rem, 5vw, 3.35rem);
+      letter-spacing: -0.065em;
+      line-height: 1.04;
+    }
+
+    .program {
+      margin: 0;
+      color: var(--blue);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .university {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .divider {
+      height: 1px;
+      margin: 27px 0 23px;
+      background: #e8edf5;
+    }
+
+    .section-label {
+      margin: 0 0 13px;
+      color: #35435e;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .education-list {
+      display: grid;
+      gap: 13px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .education-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-items: center;
+      gap: 13px;
+    }
+
+    .education-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #e6ebf7;
+      border-radius: 12px;
+      background: #f5f7fd;
+      color: #536fc8;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      white-space: nowrap;
+    }
+
+    .education-item > div {
+      min-width: 0;
+    }
+
+    .education-item > div > strong,
+    .education-item > div > span {
+      display: block;
+    }
+
+    .education-item > div > strong {
+      color: #293650;
+      font-size: 0.86rem;
+    }
+
+    .education-item > div > span {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
+    .focus-panel {
+      margin-top: 17px;
+      padding: 15px 16px;
+      border: 1px solid #e1e9fa;
+      border-radius: 14px;
+      background: linear-gradient(120deg, #f6f8ff, #f2fbf9);
+      animation: reveal 200ms ease both;
+    }
+
+    .focus-panel[hidden] {
+      display: none;
+    }
+
+    .focus-panel p {
+      margin: 0;
+      color: #53617b;
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    .focus-panel strong {
+      color: #344c99;
+    }
+
+    .details-button {
+      min-height: 43px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(105deg, #496ed8, #42aaa9);
+      box-shadow: 0 8px 18px rgba(65, 112, 193, 0.2);
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: filter 160ms ease, transform 160ms ease;
+    }
+
+    .details-button:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .details-button:focus-visible {
+      outline: 3px solid rgba(66, 104, 213, 0.32);
+      outline-offset: 3px;
+    }
+
+    .button-arrow {
+      transition: transform 180ms ease;
+    }
+
+    .details-button[aria-expanded="true"] .button-arrow {
+      transform: rotate(180deg);
+    }
+
+    .card-footer {
+      margin: 18px 0 0;
+      color: #8792a8;
+      font-size: 0.7rem;
+      line-height: 1.5;
+    }
+
+    @keyframes card-arrive {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 680px) {
+      body {
+        padding: 28px 15px;
+      }
+
+      .student-card {
+        grid-template-columns: 1fr;
+        border-radius: 22px;
+      }
+
+      .portrait-panel {
+        min-height: 0;
+        height: clamp(260px, 70vw, 390px);
+      }
+
+      .profile-content {
+        padding: 30px clamp(23px, 7vw, 42px) 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <p class="page-heading">Student profile · Unit 3</p>
+
+    <article class="student-card" aria-labelledby="student-name">
+      <div class="portrait-panel">
+        <img class="portrait" src="../Unit%201/profile-photo.png" alt="Portrait of Abhishek Kumar">
+        <div class="portrait-label">
+          <span>Student profile</span>
+          <strong>Curious mind. Future-focused.</strong>
+        </div>
+      </div>
+
+      <div class="profile-content">
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> First-year student</span>
+        <h1 id="student-name">Abhishek Kumar</h1>
+        <p class="program">B.Tech · Computer Science &amp; Engineering</p>
+        <p class="university">Artificial Intelligence &amp; Machine Learning<br>Rungta International Skills University</p>
+
+        <div class="divider" role="presentation"></div>
+        <h2 class="section-label">Education</h2>
+        <ul class="education-list">
+          <li class="education-item">
+            <span class="education-icon" aria-hidden="true">B.TECH</span>
+            <div><strong>Undergraduate</strong><span>CSE · Artificial Intelligence &amp; Machine Learning</span></div>
+          </li>
+          <li class="education-item">
+            <span class="education-icon" aria-hidden="true">12</span>
+            <div><strong>Class 12</strong><span>Bansi Dhari High School, Ular</span></div>
+          </li>
+          <li class="education-item">
+            <span class="education-icon" aria-hidden="true">10</span>
+            <div><strong>Class 10</strong><span>RLSY School, Dulhinbazar</span></div>
+          </li>
+        </ul>
+
+        <div class="focus-panel" id="study-focus" hidden>
+          <p><strong>Current focus</strong><br>
+            Building a strong foundation in computer science while exploring artificial intelligence and machine learning.</p>
+        </div>
+        <button class="details-button" type="button" aria-expanded="false" aria-controls="study-focus">
+          <span class="button-label">Explore study focus</span>
+          <span class="button-arrow" aria-hidden="true">↓</span>
+        </button>
+        <p class="card-footer">Web Development Laboratory · RU-100-01-00002-V2 · Combined Set</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "name": "Abhishek Kumar",
+  "headline": "First-year CSE student exploring how intelligent ideas become useful technology.",
+  "program": "B.Tech · Computer Science & Engineering",
+  "university": "Rungta International Skills University",
+  "about": "I’m a first-year B.Tech student in Computer Science and Engineering, specializing in Artificial Intelligence and Machine Learning at Rungta International Skills University. I enjoy turning new concepts into small projects and strengthening my foundations one step at a time.",
+  "email": "",
+  "education": [
+    {
+      "level": "UNDERGRADUATE",
+      "title": "B.Tech · CSE (AI & ML)",
+      "institution": "Rungta International Skills University",
+      "current": true
+    },
+    {
+      "level": "CLASS 12",
+      "title": "Senior Secondary",
+      "institution": "Bansi Dhari High School, Ular",
+      "current": false
+    },
+    {
+      "level": "CLASS 10",
+      "title": "Secondary School",
+      "institution": "RLSY School, Dulhinbazar",
+      "current": false
+    }
+  ],
+  "skills": [
+    {
+      "category": "WEB",
+      "title": "Web fundamentals",
+      "items": ["HTML", "CSS", "JavaScript"]
+    },
+    {
+      "category": "CODE",
+      "title": "Programming",
+      "items": ["Python", "Problem solving"]
+    },
+    {
+      "category": "EXPLORING",
+      "title": "Areas of interest",
+      "items": ["Artificial intelligence", "Machine learning"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Personal profile page",
+      "description": "A responsive introduction page built while learning core HTML.",
+      "icon": "</>",
+      "technologies": ["HTML", "Profile"]
+    },
+    {
+      "title": "Event registration",
+      "description": "A polished student event form with accessible inputs and validation.",
+      "icon": "▤",
+      "technologies": ["HTML", "CSS", "Forms"]
+    },
+    {
+      "title": "Glass calculator",
+      "description": "An interactive calculator practicing JavaScript and DOM events.",
+      "icon": "±",
+      "technologies": ["JavaScript", "DOM"]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111a35">
+  <title>Glass Calculator | Unit 4</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <a class="brand" href="#" aria-label="Unit 4 calculator home">
+        <span class="brand-icon" aria-hidden="true">∑</span>
+        <span>Clear<span class="brand-light">Calc</span></span>
+      </a>
+      <span class="unit-label">UNIT 04 <span aria-hidden="true">/</span> JAVASCRIPT FUNDAMENTALS</span>
+    </header>
+
+    <section class="calculator-layout" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Simple calculations, beautifully clear</p>
+        <h1 id="page-title">A little math.<br><span>A lot simpler.</span></h1>
+        <p class="intro-copy">
+          Enter two numbers, choose an operation, and let the answer take center stage.
+          A clean, focused calculator built for everyday arithmetic.
+        </p>
+        <div class="feature-note">
+          <span class="feature-check" aria-hidden="true">✓</span>
+          <span>Four essential operations<br><strong>One intuitive interface</strong></span>
+        </div>
+      </div>
+
+      <section class="calculator-card" aria-label="Calculator">
+        <div class="card-topline">
+          <div class="card-title">
+            <span class="card-indicator" aria-hidden="true"></span>
+            <span>Standard calculator</span>
+          </div>
+          <span class="card-tag">BASIC</span>
+        </div>
+
+        <div class="result-panel" aria-live="polite" aria-atomic="true">
+          <span class="result-label">RESULT</span>
+          <output id="result" class="result-value" for="first-number second-number">0</output>
+          <p id="message" class="result-message">Your answer will appear here</p>
+        </div>
+
+        <form id="calculator-form" novalidate>
+          <div class="inputs">
+            <div class="field">
+              <label for="first-number"><span class="field-index">01</span> First number</label>
+              <input id="first-number" name="firstNumber" type="number" step="any"
+                inputmode="decimal" placeholder="e.g. 24" required>
+            </div>
+            <div class="field">
+              <label for="second-number"><span class="field-index">02</span> Second number</label>
+              <input id="second-number" name="secondNumber" type="number" step="any"
+                inputmode="decimal" placeholder="e.g. 6" required>
+            </div>
+          </div>
+
+          <fieldset class="operations">
+            <legend>Choose an operation</legend>
+            <div class="operation-grid">
+              <button class="operation-button" type="button" data-operation="add" aria-label="Add">
+                <span class="operation-symbol" aria-hidden="true">+</span><span>Add</span>
+              </button>
+              <button class="operation-button" type="button" data-operation="subtract" aria-label="Subtract">
+                <span class="operation-symbol" aria-hidden="true">−</span><span>Subtract</span>
+              </button>
+              <button class="operation-button" type="button" data-operation="multiply" aria-label="Multiply">
+                <span class="operation-symbol" aria-hidden="true">×</span><span>Multiply</span>
+              </button>
+              <button class="operation-button" type="button" data-operation="divide" aria-label="Divide">
+                <span class="operation-symbol" aria-hidden="true">÷</span><span>Divide</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <button class="clear-button" type="reset">
+            <span aria-hidden="true">↺</span> Clear numbers
+          </button>
+        </form>
+
+        <p class="card-footnote"><span aria-hidden="true">i</span> Decimals and negative values are supported.</p>
+      </section>
+    </section>
+
+    <footer class="page-footer">
+      <span>UNIT 4 · INTERACTIVE SIMPLE CALCULATOR</span>
+      <span>Made for clear thinking.</span>
+    </footer>
+  </main>
+</body>
+</html>
