@@ -1,4 +1,4 @@
-# Python Practical Project
+# Web Practical Project
 
 **Name:** Abhishek Kumar  
 **ERP:** RU-26-00675
